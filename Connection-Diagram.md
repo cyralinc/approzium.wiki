@@ -14,7 +14,7 @@ Vanilla Psycopg2 connection sequence
             MD5 salt       |
      v---------------------+
      |
-     |        Hash
+     |        hash
      +--------------------->✅️
 ```
 
