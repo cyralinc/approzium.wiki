@@ -1,4 +1,4 @@
-Vanilla Psycopg2 connection
+Vanilla Psycopg2 connection sequence
 ```
 +----------+
 | psycopg2 |
@@ -17,3 +17,5 @@ Vanilla Psycopg2 connection
      |        Hash
      +--------------------->✅️
 ```
+
+Approzium connection sequence
