@@ -1,5 +1,3 @@
-```
-
 Approzium connection sequence
 ```
                                                             +----------+
