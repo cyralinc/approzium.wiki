@@ -1,4 +1,5 @@
 Approzium connection sequence
+```
                                                                             +----------+
                                                                             | psycopg2 |
                                                                             +---+--^---+
