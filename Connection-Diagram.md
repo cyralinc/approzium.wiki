@@ -8,33 +8,42 @@ Approzium connection sequence
 |Vault|        |Authenticator|          | STS |         |   SDK   |         |  libpq   |         |    DB    |
 +-----+        +-------------+          +-----+         +----+----+         +----------+         +----------+
                                                              |
-                                                AssumeRole   |
+                                                             |
+                                                    instance Metadata call
+                                                        (get IAM ARN)
+                                                             |
+                                        AssumeRole(IAM ARN)  |
                                            +-----------------+-------------------+
-                                           |     IAM role                        |
-                                           |    temp creds                       |
+                                           |                                     |
+                                           |  get temp creds                     |
                                            v-----------------v                   |
                                                              |                   |
                                                              |                   |        DBUser
                                                              +                   +---------------------v
-                                                          compute                                      |
-                                                    GetCallerIdentity                    MD5 salt      |
+                                                           sign                                        |
+                                                    GetCallerIdentity with temp creds    MD5 salt      |
                                                            (GCI)                 +---------------------+
                                                              +                   |
                                                              |       MD5 salt    |
                                                              +-------------------+
                                                MD5 salt      |
-                                                 GCI         |
-         IAM role     +--------------------------------------+
-          DBName      |
-          DBUser      |     Execute GCI
+                                              Repo Host      |
+                                              signed GCI     |
+                                                DBUser       |
+                                           claimed IAM ARN   |
+                      +--------------------------------------+
+         RepoHost     |
+    claimed IAM ARN   |
+          DBUser      |  Execute signed GCI
    +------------------+--------------------+
    |                                       |
-   |                         IAM role      |
+   |                      actual IAM ARN   |
    |                  v--------------------+
    |                  |
    |                  |
    |                  +
-   |            verify service
+   |            verify service 
+   |     (claimed IAM == actual IAM)
    |                  +
    |                  |
    |    Plaintext     |
@@ -43,21 +52,26 @@ Approzium connection sequence
                       |
                       |
                       +
-                compute hash
+                  compute 
+        hash(hash(user, salt), password)
                       +
                       |
                       |                hash
-                      +------------------------------------v
-                                                           |
-                                                           |         hash
-                                                           +-------------------------------------------+
+                      +-------------------------------------v
+                                                            |
+                                                            |         hash
+                                                            +------------------------------------------+
                                                                                                        |
                                                                                                        |✅
                                                                                   +--------------------+
                                                                                   |
-                                                                            +-----v-----+
-                                                                            |  Psycopg2 |
-                                                                            | connection|
-                                                                            |   object  |
-                                                                            +-----------+
+                                                                            +-----v------+
+                                                                            |  Psycopg2  |
+                                                                            | connection |
+                                                                            |   object   |
+                                                                            +------------+
+                                                                                  |
+                                                            +---------------------+
+                                                            |
+                                                            v
 ```
