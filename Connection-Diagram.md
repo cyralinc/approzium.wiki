@@ -27,9 +27,9 @@ Approzium connection sequence
                                                              |       MD5 salt    |
                                                              +-------------------+
                                                MD5 salt      |
-                                              Repo Host      |
-                                              signed GCI     |
+                                                DBHost       |
                                                 DBUser       |
+                                              signed GCI     |
                                            claimed IAM ARN   |
                       +--------------------------------------+
          RepoHost     |
