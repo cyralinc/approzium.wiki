@@ -32,9 +32,9 @@ Approzium connection sequence
                                               signed GCI     |
                                            claimed IAM ARN   |
                       +--------------------------------------+
-         RepoHost     |
     claimed IAM ARN   |
-          DBUser      |  Execute signed GCI
+         DBHost       |
+         DBUser       |  Execute signed GCI
    +------------------+--------------------+
    |                                       |
    |                      actual IAM ARN   |
