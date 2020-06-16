@@ -21,12 +21,12 @@ Approzium connection sequence
                                                              |                   |        DBUser
                                                              +                   +---------------------v
                                                            sign                                        |
-                                                    GetCallerIdentity with temp creds    MD5 salt      |
+                                                    GetCallerIdentity with temp creds   Challenge      |
                                                            (GCI)                 +---------------------+
                                                              +                   |
-                                                             |       MD5 salt    |
+                                                             |      Challenge    |
                                                              +-------------------+
-                                               MD5 salt      |
+                                               Challenge     |
                                                 DBHost       |
                                                 DBUser       |
                                               signed GCI     |
@@ -53,7 +53,7 @@ Approzium connection sequence
                       |
                       +
                   compute 
-        hash(hash(user, salt), password)
+          challenge response (hash)
                       +
                       |
                       |                hash
